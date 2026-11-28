@@ -1,0 +1,1 @@
+export const DAY:number; export const Q:number; export function mod(a:number,b:number):number; export function decode(t:number):{h:number,m:number,s:number,d512:number,d64:number,dots:boolean};export function localTicks(d?:Date):number;export function press(t:number,key:string):number;
