@@ -1,0 +1,22 @@
+name: Generate npm lockfile (temporary)
+on:
+  push:
+    branches: [fix/pages-production]
+    paths: ['package.json', '.github/workflows/bootstrap-lock.yml']
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts
+      - name: Export lockfile as text
+        run: node -e "const fs=require('fs');const s=fs.readFileSync('package-lock.json','utf8'); for(let i=0;i<s.length;i+=2000) console.log('LOCK_PART_'+i+' '+Buffer.from(s.slice(i,i+2000)).toString('base64'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
