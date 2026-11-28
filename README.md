@@ -5,7 +5,7 @@
 ## Запуск
 
 ```sh
-npm install
+npm ci
 npm test
 npm run dev
 npm run build
@@ -17,8 +17,12 @@ React 18 · TypeScript · Tailwind CSS · SVG · Vite. Время определ
 
 ## Публикация
 
-GitHub Pages: Settings → Pages → Build and deployment → GitHub Actions. Workflow публикует dist после успешных тестов и сборки. Если Pages ещё не включён, запустите workflow вручную после включения.
+GitHub Pages: Settings → Pages → Build and deployment → Source → GitHub Actions (не Deploy from a branch). Единственный источник — артефакт dist. Workflow публикует dist после успешных тестов и сборки. Если Pages ещё не включён, запустите workflow вручную после включения.
 
 ## Права
 
 All Rights Reserved. Публичный репозиторий не является open source. См. LICENSE. Условия GitHub и лицензии зависимостей сохраняют силу.
+
+Copyright (c) 2026 Maksym Skachkov (MaxSkachkov). All rights reserved.
+
+CI: typecheck, unit tests, npm audit, production build, проверка ресурсов и Chromium на ширинах 360/390/768/1440. После публикации — тот же browser smoke по публичному адресу. Для локальной проверки: npx playwright install chromium; npm run test:browser. Лицензии runtime-зависимостей копируются в dist/THIRD-PARTY-NOTICES.txt. Исторический источник — предоставленное описание, независимое подтверждение не заявляется.
